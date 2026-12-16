@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using VerticalSliceWeatherAPIHandler.Weather;
+using VerticalSliceWeatherAPIHandler.Weather.Data.DbContexts;
 using VerticalSliceWeatherAPIHandler.Weather.Data.Models;
 using VerticalSliceWeatherAPIHandler.Weather.Extensions;
 
@@ -21,6 +23,12 @@ builder.Services.AddHttpClient(WeatherSliceConstants.KeyedClientName, client =>
     client.Timeout = TimeSpan.FromSeconds(8);
 })
 .AddAsKeyed(ServiceLifetime.Singleton);
+
+var connectionString = builder.Configuration.GetConnectionString("weatherDataStore")
+    ?? throw new ApplicationException("No connection string found.");
+
+builder.Services.AddDbContext<WeatherDataContext>
+    (options => options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 
