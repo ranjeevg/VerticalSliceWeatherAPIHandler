@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>438b2d3d-0aeb-43b3-8007-712fc5ececab</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+        <PackageReference Include="Npgsql.DependencyInjection" Version="10.0.4" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+        <PackageReference Include="Npgsql.Json.NET" Version="11.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="StockPredictor\" />
+    </ItemGroup>
+
+</Project>

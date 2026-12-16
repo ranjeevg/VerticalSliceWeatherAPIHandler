@@ -1,0 +1,11 @@
+@VerticalSliceWeatherAPIHandler_HostAddress = http://localhost:5142
+
+GET {{VerticalSliceWeatherAPIHandler_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{VerticalSliceWeatherAPIHandler_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

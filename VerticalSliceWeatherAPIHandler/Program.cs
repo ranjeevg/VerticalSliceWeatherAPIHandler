@@ -1,0 +1,38 @@
+using VerticalSliceWeatherAPIHandler.Weather;
+using VerticalSliceWeatherAPIHandler.Weather.Data.Models;
+using VerticalSliceWeatherAPIHandler.Weather.Extensions;
+
+using VerticalSliceWeatherAPIHandler.Weather.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+// register dependencies here
+builder.Services.AddSingleton<IWeatherService, OpenMeteoService>();
+
+builder.Services.AddHttpClient(WeatherSliceConstants.KeyedClientName, client =>
+{
+    client.BaseAddress = new Uri(WeatherSliceConstants.URI);
+    client.DefaultRequestHeaders.Add("Accept", "application/vnd.github.v3+json");
+    client.DefaultRequestHeaders.Add("User-Agent", "DotNet11App");
+    client.Timeout = TimeSpan.FromSeconds(8);
+})
+.AddAsKeyed(ServiceLifetime.Singleton);
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+// custom handler for mapping weather endpoints
+app.MapWeatherEndpoints();
+
+app.Run();
