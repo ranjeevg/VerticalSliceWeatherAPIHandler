@@ -1,4 +1,5 @@
 using VerticalSliceWeatherAPIHandler.Weather.Data.Models;
+using VerticalSliceWeatherAPIHandler.Weather.Data.DbContexts;
 
 namespace VerticalSliceWeatherAPIHandler.Weather.Services;
 
@@ -7,6 +8,7 @@ public sealed class OpenMeteoService
     : IWeatherService
 {
     public async Task<OpenMeteoAPIResponse> GetWeatherForecast(
+        WeatherDataContext context,
         double latitude,
         double longitude,
         string timezone = "UTC-0700",
@@ -47,10 +49,11 @@ public sealed class OpenMeteoService
 
             // call the service method to write to DB here
             
-            // call private method to save this to the local PostgreSQL instance. 
+            // save data to PostgreSQL below (and extract to internal helper metheod when done) 
+            // TODO: add in the call to write the weather data to PostgreSQL
             
             return response as OpenMeteoAPIResponse
-                   ?? throw new Exception("No data returned."); 
+                ?? throw new Exception("No data returned."); 
         }
         // for debugging purposes only.
         catch (Exception e)

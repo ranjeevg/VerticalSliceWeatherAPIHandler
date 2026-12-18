@@ -3,7 +3,6 @@ using VerticalSliceWeatherAPIHandler.Weather;
 using VerticalSliceWeatherAPIHandler.Weather.Data.DbContexts;
 using VerticalSliceWeatherAPIHandler.Weather.Data.Models;
 using VerticalSliceWeatherAPIHandler.Weather.Extensions;
-
 using VerticalSliceWeatherAPIHandler.Weather.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,7 +31,7 @@ var connectionString = builder.Configuration.GetConnectionString("weatherDataSto
     ?? throw new ApplicationException("No connection string found.");
 
 builder.Services.AddDbContext<WeatherDataContext>
-    (options => options.UseNpgsql(connectionString));
+    (options => options.UseNpgsql(connectionString, o => o.MaxBatchSize(WeatherSliceConstants.MaxBatchSize)));
 
 var app = builder.Build();
 

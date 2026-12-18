@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using VerticalSliceWeatherAPIHandler.Weather.Data.DbContexts;
 using VerticalSliceWeatherAPIHandler.Weather.Data.Models;
 
 namespace VerticalSliceWeatherAPIHandler.Weather.Extensions;
@@ -9,7 +10,7 @@ namespace VerticalSliceWeatherAPIHandler.Weather.Extensions;
 public static class WeatherEndpoints
 {
     /// <summary>
-    /// Handles mapping the APIs in this slice of the architecture, also keeping Program.cs clean.
+    /// Handles mapping the APIs in this slice of the app, also keeping Program.cs clean.
     /// </summary>
     /// <param name="app"></param>
     /// <returns></returns>
@@ -19,9 +20,9 @@ public static class WeatherEndpoints
             .WithTags(WeatherSliceConstants.URITags);
         
         // add routes to group following the pattern below
-        // ' group.MapGet("<route>", <async Task delegate>); '
+        // ' group.MapGet("<route path as string>", <async Task delegate>); '
         group.MapGet(APIRoutes.WeatherForecaast, GetWeatherForecast)
-            .WithName("GetWeatherForecast");
+            .WithName(APIRoutes.WeatherForecaast);
         
         // eVenTuaLLy...
         return group;
@@ -34,11 +35,11 @@ public static class WeatherEndpoints
     /// </summary>
     /// <returns></returns>
     private static async Task<IResult> GetWeatherForecast(
-        [FromServices] IWeatherService weatherService, [FromKeyedServices(WeatherSliceConstants.KeyedClientName)] HttpClient _client)
+        [FromServices] WeatherDataContext context, [FromServices] IWeatherService weatherService, [FromKeyedServices(WeatherSliceConstants.KeyedClientName)] HttpClient _client)
     {
         // passing the factory and the coordinates to the DI-ed WeatherService for a response
         var response = await weatherService.GetWeatherForecast
-            (.1030268, -122.8486433);
+            (context, .1030268, -122.8486433);
 
         return (response as OpenMeteoAPIResponse) is null
             ? Results.NotFound(response)

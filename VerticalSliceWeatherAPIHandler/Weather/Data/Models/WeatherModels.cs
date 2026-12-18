@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Mvc;
+using VerticalSliceWeatherAPIHandler.Weather.Data.DbContexts;
 
 namespace VerticalSliceWeatherAPIHandler.Weather.Data.Models;
 
@@ -8,6 +10,7 @@ namespace VerticalSliceWeatherAPIHandler.Weather.Data.Models;
 public interface IWeatherService
 {
     Task<OpenMeteoAPIResponse> GetWeatherForecast(
+        WeatherDataContext context,
         double _lat,
         double _long,
         string timezone = "UTC-0700",
@@ -40,14 +43,14 @@ public sealed class IndividualWeatherData
     // the 'x-axis', as it were.
     // specific jsonpropertyname attribute specified because time is a data type on postgresql - other values don't have that complication
     [JsonPropertyName("time")]
-    public ICollection<DateTime> time_datum { get; init; } = [];
+    public DateTime time_datum { get; init; }
 
     // each of these can be considered a 'y-axis' for the 'x-axis' above.
     // (each collection name corresponds to a param passed in the URI for the API call)
-    public ICollection<float>? temperature_2m { get; init; }
-    public ICollection<float>? precipitation { get; init; }
-    public ICollection<float>? rain { get; init; }
-    public ICollection<float>? snowfall { get; init; }
+    public float? temperature_2m { get; init; }
+    public float? precipitation { get; init; }
+    public float? rain { get; init; }
+    public float? snowfall { get; init; }
 }
 
 /// <summary>
@@ -92,12 +95,10 @@ public sealed class OpenMeteoAPIResponse
     /// An object representing the units used for each array of data 
     /// matched by name to the query results array in question.
     /// </summary>
-    public UnitsUsed HourlyUnits { get; init; }
-        = new();
+    public UnitsUsed? HourlyUnits { get; init; }
 
     /// <summary>
     /// An object with response arrays for each category queried, including a 'time' collection as a shared X-axis.
     /// </summary>
-    public IndividualWeatherData Hourly { get; init; } 
-        = new();    
+    public ICollection<IndividualWeatherData>? Hourly { get; init; }
 }

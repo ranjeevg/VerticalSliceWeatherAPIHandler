@@ -21,7 +21,7 @@ public sealed class WeatherDataContext(DbContextOptions<WeatherDataContext> opti
         // the 'response header' entity
         modelBuilder.Entity<OpenMeteoAPIResponse>(entity =>
         {
-            entity.ToTable("forecast_header", "weather_forecasts")
+            entity.ToTable("forecast_header", WeatherSliceConstants.WeatherDBSchema)
                 .HasKey(key => key.WeatherResponseID);
 
             entity.Property(response => response.WeatherResponseID)
@@ -40,15 +40,15 @@ public sealed class WeatherDataContext(DbContextOptions<WeatherDataContext> opti
                 .WithOne()
                 .HasForeignKey<UnitsUsed>(u => u.WeatherResponseID);
 
-            entity.HasOne<IndividualWeatherData>(datum => datum.Hourly)
+            entity.HasMany<IndividualWeatherData>(datum => datum.Hourly)
                 .WithOne()
-                .HasForeignKey<IndividualWeatherData>(datum => datum.WeatherResponseID);
+                .HasForeignKey(datum => datum.WeatherResponseID);
         });
 
         // the component listing the units for each 'field' in the query
         modelBuilder.Entity<UnitsUsed>(entity =>
         {
-            entity.ToTable("units_used", "weather_forecasts")
+            entity.ToTable("units_used", WeatherSliceConstants.WeatherDBSchema)
                 .HasKey(key => key.WeatherResponseID);
 
             entity.Property(response => response.WeatherResponseID)
@@ -69,7 +69,7 @@ public sealed class WeatherDataContext(DbContextOptions<WeatherDataContext> opti
 
         modelBuilder.Entity<IndividualWeatherData>(entity =>
         {
-            entity.ToTable("weather_predictions", "weather_forecasts")
+            entity.ToTable("weather_predictions", WeatherSliceConstants.WeatherDBSchema)
                 .HasKey(key => key.WeatherResponseID);
             
             entity.Property(response => response.WeatherResponseID)
