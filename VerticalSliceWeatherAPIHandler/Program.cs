@@ -8,6 +8,10 @@ using VerticalSliceWeatherAPIHandler.Weather.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// we're using user secrets in dev
+// (production apps ignore local settings in favor of Azure app settings)
+builder.Configuration.AddUserSecrets<Program>();
+
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
